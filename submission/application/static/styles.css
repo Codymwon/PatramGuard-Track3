@@ -580,17 +580,16 @@ a {
 }
 
 .px-corner-tag {
-  position: absolute;
-  top: -9px;
-  right: 10px;
   background: var(--bone);
   color: var(--void);
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  padding: 2px 6px;
+  padding: 2px 5px;
   line-height: 1.1;
+  align-self: flex-start;
+  margin-left: 2px;
 }
 
 /* 4 Glowing Circular Dither-Halo Pillar Icons */
@@ -648,6 +647,7 @@ a {
   position: relative;
   background: var(--void);
   padding: 18px 24px 68px;
+  scroll-margin-top: 66px;
 }
 
 .workbench-wrap {
@@ -1786,6 +1786,15 @@ a {
   display: flex;
   align-items: flex-end;
   border-top: 1px solid var(--hairline);
+}
+
+.horizon-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 5, 5, 0.08) 0%, rgba(6, 5, 5, 0.42) 48%, rgba(6, 5, 5, 0.88) 100%);
 }
 
 .horizon-inner {
