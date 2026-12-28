@@ -1,0 +1,43 @@
+# Virtual environments & caches
+.venv/
+.venv-gpu/
+.uv-cache/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & credentials
+.env
+.env.*
+*.secret
+*token*
+credentials.json
+
+# Local runtime traces, archived runs & private data (AGENTS.md separation)
+local_traces/
+paper_artifacts/runs/
+paper_artifacts/EXPERIMENT_LOG.md
+paper_artifacts/experiment_index.jsonl
+data/raw/
+data/sroie/
+data/private/
+hf_cache/
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Scratch & build artifacts
+work/
+tmp/
+*.tmp
+/build/
+/dist/
+.DS_Store
+Thumbs.db

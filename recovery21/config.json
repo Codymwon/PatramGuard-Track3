@@ -1,0 +1,21 @@
+{
+  "version": "2.1.0",
+  "historical_b3": "09cd917c54fe40c1ef6cc6e7503fc3bdfbf263f7901b277c7873656c873cd32c",
+  "baseline_policy": "33201c14df3de9466a6aa40c3fb29621326a21cfb785a287ba8b35750d45caeb",
+  "public_inputs": {
+    "invoices": "b117b48b6248da075fcf1aa7b64c8b71e40f3ff91414f295fbab9fe9acd34ced",
+    "invoices_blur": "4d811bc540502540d1fb16e04aa141bc5ed3ce8324eeb102a45336501168d04d",
+    "receipts": "7fc2e34ab01706dd4fc58442e6128973eb1eb7857bfdb55fe44e9f9ff3baea72",
+    "stress": "90f1bdf56690308ed9949ec185a41c89dceae57c380c162a69c5954ef06ae06a",
+    "roles": "0aafd9ba2042555809a81e8d0b0d3d752a56d9a22262ae73c081293f6e3d324c"
+  },
+  "batch_size": 8,
+  "high_side": 2304,
+  "crop_side": 1600,
+  "rows_tokens": 1280,
+  "direct_tokens": 256,
+  "target_pct": 80,
+  "milestone_pct": 55,
+  "accepted_accuracy_per_mille": 996,
+  "seed": 24122026
+}
