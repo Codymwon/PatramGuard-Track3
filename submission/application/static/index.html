@@ -7,19 +7,27 @@
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#workspace">Skip to verification workspace</a>
+  <a class="skip-link" href="#workbench">Skip to verification workbench</a>
 
+  <!-- Slim Floating Topbar (voicestudio.sh composition) -->
   <header class="topbar" role="banner">
     <div class="topbar-inner">
-      <div class="brand-group">
-        <div class="brand" aria-label="PatramGuard">
-          <span class="logo" aria-hidden="true"></span>
-          <span class="brand-text">
-            <span class="brand-name">PatramGuard</span>
-            <span class="brand-tagline">Which amount is actually due?</span>
-          </span>
-        </div>
-      </div>
+      <a class="brand" href="#top" aria-label="PatramGuard home">
+        <span class="logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0.7" y="0.7" width="26.6" height="26.6" fill="#171110" stroke="#3B312D" stroke-width="1.4"/>
+            <rect x="5" y="5" width="7" height="18" fill="#D06B47"/>
+            <rect x="15" y="5" width="8" height="10" fill="#F3EBE2"/>
+          </svg>
+        </span>
+        <span class="brand-name">PatramGuard</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Page sections">
+        <a href="#workbench">Workbench</a>
+        <a href="#metrics-band">Benchmark</a>
+        <a href="#reference-band">How it works</a>
+      </nav>
 
       <div class="header-provenance" aria-live="polite">
         <span class="provenance-pill" id="header-op-pill" data-tone="neutral">
@@ -29,232 +37,352 @@
         <span class="provenance-pill" id="header-policy-pill" data-tone="policy">
           <span id="header-policy-text">Policy —</span>
         </span>
+        <button type="button" class="btn-reset-top" id="reset-btn" title="Reset workspace">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10a6 6 0 1 1 1.76 4.24" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+            <path d="M4 6.5V10.5H8" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+          </svg>
+          <span>Reset</span>
+        </button>
       </div>
     </div>
   </header>
 
+  <!-- Whisper Mode Disclosure Strip -->
   <div id="mode-banner" class="mode-banner" role="status" aria-live="polite" hidden>
     <div class="mode-banner-inner">
       <svg class="banner-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path d="M10 2.5L18 16.5H2L10 2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-        <path d="M10 8V11.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-        <circle cx="10" cy="14.3" r="0.9" fill="currentColor"/>
+        <path d="M10 2.5L18 16.5H2L10 2.5Z" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M10 8V11.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+        <rect x="9.1" y="13.4" width="1.8" height="1.8" fill="currentColor"/>
       </svg>
       <p id="mode-banner-text"></p>
     </div>
   </div>
 
-  <main class="shell" id="workspace">
-    <!-- Controls & Setup Bar -->
-    <section class="control-deck" aria-label="Verification configuration">
-      <div class="deck-header">
-        <div>
-          <h1>Document review</h1>
-          <p class="deck-subtitle" id="active-task-subtitle">
-            Verify the printed amount due on an invoice or the final sale total on a receipt before creating a draft entry.
-          </p>
-        </div>
-        <div class="deck-actions">
-          <button type="button" class="btn btn-secondary" id="reset-btn">
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M4 10a6 6 0 1 1 1.76 4.24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-              <path d="M4 6.5V10.5H8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Reset workspace
+  <main id="top">
+
+    <!-- =================================================================
+         SECTION 1: Cosmic Bayer-Dithered Hero (voicestudio.sh Screenshot 5)
+         ================================================================= -->
+    <section class="hero-cosmos" aria-label="PatramGuard overview">
+      <canvas id="hero-cosmos-canvas" class="dither-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <a class="hero-release-note" href="#metrics-band">
+          <span>BharatGen Patram Innovision 2026 · Track 3 — Zero Silent Errors</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <h1 class="hero-title">Which amount is<br>actually due?</h1>
+
+        <p class="hero-subtitle" id="active-task-subtitle">
+          Verify printed invoice balances and receipt sale totals with Patram 1.5-7B before drafting a payment.
+        </p>
+
+        <!-- Twin Stepped Pixel-Cut Hero Buttons -->
+        <div class="hero-actions">
+          <a href="#workbench" class="px-btn px-btn-solid">
+            <span class="px-btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M10 2.5L16.5 5v4.8c0 4.2-2.8 7-6.5 8.2C6.3 16.8 3.5 14 3.5 9.8V5L10 2.5Z" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M7.2 10.2l2 2 3.8-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+              </svg>
+            </span>
+            <span class="px-btn-stack">
+              <strong>Open Verifier</strong>
+              <small>B4 Default · 0/240 errors</small>
+            </span>
+          </a>
+
+          <button type="button" class="px-btn px-btn-outline" id="hero-upload-btn">
+            <span class="eclipse-dot" aria-hidden="true"></span>
+            <span class="px-btn-stack">
+              <strong>Upload Your Page</strong>
+              <small>Live Patram 1.5 · EXIF stripped</small>
+            </span>
+            <span class="px-corner-tag" aria-hidden="true">LIVE</span>
           </button>
         </div>
-      </div>
 
-      <div class="controls-grid">
-        <!-- 1. Operation Mode -->
-        <fieldset class="control-group">
-          <legend>Reader mode</legend>
-          <div class="segmented" role="group" aria-label="Reader operation mode" id="operation-mode-group">
-            <button type="button" class="seg-btn" data-op-mode="live" aria-pressed="false">
-              <span class="seg-title">Live Patram 1.5</span>
-              <span class="seg-meta" id="live-status-meta">Checking…</span>
-            </button>
-            <button type="button" class="seg-btn" data-op-mode="fixture" aria-pressed="false">
-              <span class="seg-title">Demo (Fixture)</span>
-              <span class="seg-meta">Simulated · fictional only</span>
-            </button>
-            <button type="button" class="seg-btn" data-op-mode="recorded" aria-pressed="false" id="recorded-mode-btn" hidden>
-              <span class="seg-title">Recorded Patram</span>
-              <span class="seg-meta">Archived output</span>
-            </button>
-          </div>
-          <p class="field-hint" id="operation-mode-hint"></p>
-        </fieldset>
-
-        <!-- 2. Document Task -->
-        <fieldset class="control-group">
-          <legend>Document task</legend>
-          <div class="segmented" role="group" aria-label="Document task" id="task-group">
-            <button type="button" class="seg-btn" data-task="invoice_payable" aria-pressed="true">
-              <span class="seg-title">Invoice payable</span>
-              <span class="seg-meta">Printed balance due</span>
-            </button>
-            <button type="button" class="seg-btn" data-task="receipt_total" aria-pressed="false">
-              <span class="seg-title">Receipt sale total</span>
-              <span class="seg-meta">Final sale total</span>
-            </button>
-          </div>
-          <p class="field-hint" id="task-hint"></p>
-        </fieldset>
-
-        <!-- 3. Operating Policy Mode -->
-        <fieldset class="control-group">
-          <legend>Verification mode</legend>
-          <div class="segmented" role="group" aria-label="Verification policy mode" id="policy-mode-group">
-            <button type="button" class="seg-btn" data-operating-mode="high_assurance" aria-pressed="true">
-              <span class="seg-title">High-assurance</span>
-              <span class="seg-meta">Policy B4</span>
-            </button>
-            <button type="button" class="seg-btn" data-operating-mode="balanced" aria-pressed="false">
-              <span class="seg-title">Balanced</span>
-              <span class="seg-meta">Policy B3_v21</span>
-            </button>
-          </div>
-          <p class="field-hint" id="policy-mode-hint"></p>
-        </fieldset>
+        <!-- 4 Glowing Circular Dither-Halo Pillar Icons -->
+        <ul class="hero-pillars" aria-label="Verification architecture">
+          <li class="pillar-item is-lit">
+            <span class="pillar-ring" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="5" y="4" width="14" height="16" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M8.5 9h7M8.5 13h7M8.5 17h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+              </svg>
+            </span>
+            <span>Pass A · Direct</span>
+          </li>
+          <li class="pillar-item">
+            <span class="pillar-ring" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+                <rect x="16" y="15.5" width="3" height="3" fill="currentColor"/>
+              </svg>
+            </span>
+            <span>Pass B · Rows</span>
+          </li>
+          <li class="pillar-item">
+            <span class="pillar-ring" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M6 12h12M12 6v12" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+                <rect x="4" y="4" width="16" height="16" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+            </span>
+            <span>Exact Decimal</span>
+          </li>
+          <li class="pillar-item">
+            <span class="pillar-ring" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M6 14l4 4 8-10" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+                <path d="M4 20h16" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+              </svg>
+            </span>
+            <span>Drafts Only</span>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- Document Source Intake (Contextual to Live vs Fixture) -->
-    <section class="intake-bar" aria-label="Document source">
-      <!-- Live Upload Panel -->
-      <div id="live-intake" class="intake-panel" hidden>
-        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload one still invoice or receipt image">
-          <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp,image/png,image/jpeg,image/webp,image/tiff,image/bmp" hidden>
-          <div class="dropzone-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12 15V4M12 4L7.5 8.5M12 4L16.5 8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M4 15.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="dropzone-copy">
-            <strong>Choose or drop one document page</strong>
-            <span>PNG, JPEG, WebP, TIFF, or BMP · Single still page · Max 25 MiB and 64 MP · EXIF &amp; metadata stripped on upload</span>
-          </div>
-          <span class="btn btn-secondary dropzone-cta" aria-hidden="true">Browse file</span>
-        </div>
-        <div class="intake-notices">
-          <p class="privacy-note">
-            Use only permitted, non-sensitive images. Operational traces are logged separately to local private traces under repository rules and never published.
-          </p>
-        </div>
-      </div>
+    <!-- =================================================================
+         SECTION 2: Framed Pixel-Cut Workspace Window (voicestudio.sh Shot 3)
+         ================================================================= -->
+    <section class="workbench-section" id="workbench" aria-label="Document verification workbench">
+      <div class="workbench-wrap">
+        <canvas id="frame-glow-canvas" class="frame-glow-canvas" aria-hidden="true"></canvas>
 
-      <!-- Fixture Example Selector -->
-      <div id="fixture-intake" class="intake-panel" hidden>
-        <div class="examples-header">
-          <div>
-            <span class="eyebrow">Registered fictional examples</span>
-            <p class="examples-sub">
-              Select a fictional GST invoice to walk through the verification pipeline offline. Arbitrary uploads are verified in Live Patram 1.5 mode.
-            </p>
-          </div>
-          <button type="button" class="btn btn-ghost-sm" id="switch-to-live-upload-btn">
-            Upload your own image (Live mode)
-          </button>
-        </div>
-        <div class="example-pills" id="example-pills" role="group" aria-label="Fictional invoice examples"></div>
-      </div>
+        <!-- Stepped Pixel-Cut Outer Frame -->
+        <div class="studio-frame-border">
+          <div class="studio-frame">
 
-      <!-- Inline Validation / Error Alert -->
-      <div id="intake-error" class="inline-alert" role="alert" aria-live="assertive" hidden>
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.7"/>
-          <path d="M10 6.5V10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          <circle cx="10" cy="13.5" r="0.9" fill="currentColor"/>
-        </svg>
-        <span id="intake-error-text"></span>
+            <!-- A. Integrated Single-Row Control Bar -->
+            <div class="frame-bar">
+              <div class="frame-bar-group">
+                <span class="frame-lbl">Task</span>
+                <div class="inline-seg" role="group" aria-label="Document task" id="task-group">
+                  <button type="button" class="inline-seg-btn" data-task="invoice_payable" aria-pressed="true">
+                    <span class="seg-title">Invoice payable</span>
+                  </button>
+                  <button type="button" class="inline-seg-btn" data-task="receipt_total" aria-pressed="false">
+                    <span class="seg-title">Receipt sale total</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="frame-bar-group">
+                <span class="frame-lbl">Policy</span>
+                <div class="inline-seg" role="group" aria-label="Verification policy mode" id="policy-mode-group">
+                  <button type="button" class="inline-seg-btn" data-operating-mode="high_assurance" aria-pressed="true">
+                    <span class="seg-title">High-assurance</span>
+                    <span class="inline-code">B4</span>
+                  </button>
+                  <button type="button" class="inline-seg-btn" data-operating-mode="balanced" aria-pressed="false">
+                    <span class="seg-title">Balanced</span>
+                    <span class="inline-code">B3_v21</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="frame-bar-group">
+                <span class="frame-lbl">Reader</span>
+                <div class="inline-seg" role="group" aria-label="Reader operation mode" id="operation-mode-group">
+                  <button type="button" class="inline-seg-btn" data-op-mode="live" aria-pressed="false">
+                    <span class="seg-title">Live</span>
+                    <span class="seg-meta" id="live-status-meta">Checking…</span>
+                  </button>
+                  <button type="button" class="inline-seg-btn" data-op-mode="fixture" aria-pressed="false">
+                    <span class="seg-title">Fixture</span>
+                  </button>
+                  <button type="button" class="inline-seg-btn" data-op-mode="recorded" aria-pressed="false" id="recorded-mode-btn" hidden>
+                    <span class="seg-title">Recorded</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtle Contextual Hints Line -->
+            <div class="frame-hints">
+              <span id="operation-mode-hint"></span>
+              <span class="hint-sep" aria-hidden="true">·</span>
+              <span id="policy-mode-hint"></span>
+              <span class="sr-only" id="task-hint"></span>
+            </div>
+
+            <!-- B. Horizontal Document Selector Strip (voicestudio.sh Shot 5 bar) -->
+            <div class="doc-strip" aria-label="Document source">
+              <!-- Fixture 5-Card Horizontal Strip -->
+              <div id="fixture-intake" class="intake-panel" hidden>
+                <div class="doc-strip-head">
+                  <span class="strip-eyebrow">Fictional example queue · Select one page</span>
+                  <button type="button" class="strip-link-btn" id="switch-to-live-upload-btn">
+                    Upload your own image (Live) →
+                  </button>
+                </div>
+                <div class="example-pills" id="example-pills" role="group" aria-label="Fictional invoice examples"></div>
+              </div>
+
+              <!-- Live Horizontal Dropzone -->
+              <div id="live-intake" class="intake-panel" hidden>
+                <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload one still invoice or receipt image">
+                  <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp,image/png,image/jpeg,image/webp,image/tiff,image/bmp" hidden>
+                  <div class="dropzone-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M12 15V4M12 4L7.5 8.5M12 4L16.5 8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+                      <path d="M4 15.5V19h16v-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+                    </svg>
+                  </div>
+                  <div class="dropzone-copy">
+                    <strong>Drop one document page or browse</strong>
+                    <span>PNG, JPEG, WebP, TIFF, or BMP · Single still page · Max 25 MiB and 64 MP · EXIF &amp; metadata stripped</span>
+                  </div>
+                  <span class="dropzone-cta" aria-hidden="true">Browse file</span>
+                </div>
+                <p class="privacy-note">
+                  Use only permitted, non-sensitive images. Operational traces are logged separately to local private traces and never published.
+                </p>
+              </div>
+
+              <!-- Inline Validation / Error Alert -->
+              <div id="intake-error" class="inline-alert" role="alert" aria-live="assertive" hidden>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="16" height="16" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M10 6V11" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
+                  <rect x="9.1" y="13" width="1.8" height="1.8" fill="currentColor"/>
+                </svg>
+                <span id="intake-error-text"></span>
+              </div>
+            </div>
+
+            <!-- C. Spacious 2-Column Main Stage (Rounded inner cards inside pixel frame) -->
+            <div class="frame-stage">
+              <!-- Left: Source Document Preview -->
+              <section class="panel preview-panel" aria-label="Source document preview">
+                <div class="panel-toolbar">
+                  <div class="doc-meta">
+                    <h2 id="source-title">No document loaded</h2>
+                    <p id="source-meta" class="doc-submeta">Select an example or upload a single-page invoice or receipt.</p>
+                  </div>
+                  <div class="toolbar-actions">
+                    <div class="zoom-controls" role="group" aria-label="Document zoom controls">
+                      <button type="button" class="tool-btn" id="zoom-out" aria-label="Zoom out" title="Zoom out (−)" disabled>
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+                      </button>
+                      <button type="button" class="tool-btn tool-btn-text" id="zoom-fit" title="Reset zoom to fit width (0)" disabled>
+                        Fit width
+                      </button>
+                      <button type="button" class="tool-btn" id="zoom-in" aria-label="Zoom in" title="Zoom in (+)" disabled>
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+                      </button>
+                    </div>
+                    <button type="button" class="link-btn" id="clear-doc-btn" hidden>Clear</button>
+                  </div>
+                </div>
+
+                <div id="viewport" class="viewport" tabindex="0" role="region" aria-label="Scrollable document preview">
+                  <div id="preview-empty" class="empty-preview">
+                    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                      <rect x="9" y="5" width="30" height="38" stroke="currentColor" stroke-width="1.6"/>
+                      <path d="M16 15h16M16 22h16M16 29h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+                    </svg>
+                    <p class="empty-title">No page preview loaded</p>
+                    <p class="empty-desc">Choose a fictional example above or upload a single-page invoice or receipt.</p>
+                  </div>
+                  <img id="page-image" class="page-image" alt="" hidden>
+                </div>
+
+                <div class="panel-footer">
+                  <span id="preview-caption">Sanitized page preview · No synthetic overlays or invented boxes</span>
+                </div>
+              </section>
+
+              <!-- Right: Verification Inspector -->
+              <aside class="panel decision-panel" id="decision-panel" aria-live="polite" aria-atomic="false">
+                <div class="verify-bar">
+                  <button type="button" class="btn btn-primary btn-verify" id="verify-btn" disabled>
+                    <span class="btn-spinner" id="verify-spinner" aria-hidden="true" hidden></span>
+                    <svg class="btn-icon" id="verify-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M10 2.5L16.5 5v4.8c0 4.2-2.8 7-6.5 8.2C6.3 16.8 3.5 14 3.5 9.8V5L10 2.5Z" stroke="currentColor" stroke-width="1.7"/>
+                      <path d="M7.2 10.2l2 2 3.8-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+                    </svg>
+                    <span id="verify-btn-label">Verify document</span>
+                  </button>
+                  <p class="verify-caption" id="verify-caption">
+                    Select a document, then verify under the active mode. Changing any input clears prior decisions.
+                  </p>
+                </div>
+
+                <div id="decision-body" class="decision-body" data-status="idle">
+                  <!-- Dynamically populated safely via DOM textContent/createElement -->
+                </div>
+              </aside>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="workbench-caption">
+          <h2>Everything on one screen.</h2>
+          <p>Source page, independent verification checks, and draft status — side by side.</p>
+        </div>
       </div>
     </section>
 
-    <!-- Primary Split Workspace -->
-    <div class="workspace-grid">
-      <!-- Left Pane: Source Document Preview -->
-      <section class="panel preview-panel" aria-label="Source document preview">
-        <div class="panel-toolbar">
-          <div class="doc-meta">
-            <h2 id="source-title">No document loaded</h2>
-            <p id="source-meta" class="doc-submeta">Select an example or upload a single-page invoice or receipt.</p>
+    <!-- =================================================================
+         SECTION 3: Curved Bayer-Dithered Horizon Stats (voicestudio.sh 1 & 2)
+         ================================================================= -->
+    <section class="horizon-band" id="metrics-band" aria-label="Exploratory benchmark highlights">
+      <canvas id="horizon-dither-canvas" class="dither-canvas" aria-hidden="true"></canvas>
+      <div class="horizon-inner">
+        <div class="horizon-hero-stat">
+          <div id="pixel-stat-hero" class="pixel-stat" aria-label="0/240">0/240</div>
+          <p class="pixel-stat-label">Wrong approvals · High-assurance B4 (100.00% acc.)</p>
+          <p class="pixel-stat-note">Exploratory post-hoc · 1.24% / 1.55% descriptive 95% error UB · 16.33% / 32.00% public coverage</p>
+        </div>
+
+        <div class="horizon-side-stats">
+          <div class="side-stat">
+            <strong>303/304</strong>
+            <span>Balanced B3_v21 (99.67%)</span>
           </div>
-          <div class="zoom-controls" role="group" aria-label="Document zoom controls">
-            <button type="button" class="tool-btn" id="zoom-out" aria-label="Zoom out" title="Zoom out (−)" disabled>
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </button>
-            <button type="button" class="tool-btn tool-btn-text" id="zoom-fit" title="Reset zoom to fit width (0)" disabled>
-              Fit width
-            </button>
-            <button type="button" class="tool-btn" id="zoom-in" aria-label="Zoom in" title="Zoom in (+)" disabled>
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 5v10M5 10h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </button>
+          <div class="side-stat">
+            <strong>620</strong>
+            <span>Matched Patram 1.5-7B requests</span>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div id="viewport" class="viewport" tabindex="0" role="region" aria-label="Scrollable document preview">
-          <div id="preview-empty" class="empty-preview">
-            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <rect x="10" y="6" width="28" height="36" rx="3" stroke="currentColor" stroke-width="2"/>
-              <path d="M16 16h16M16 23h16M16 30h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <p class="empty-title">No page preview yet</p>
-            <p class="empty-desc">Upload one still invoice or receipt page, or choose a fictional example to inspect its printed summary.</p>
-          </div>
-          <img id="page-image" class="page-image" alt="" hidden>
-        </div>
+  </main>
 
-        <div class="panel-footer">
-          <span id="preview-caption">Original sanitized page preview · No synthetic overlays or invented boxes</span>
-          <button type="button" class="link-btn" id="clear-doc-btn" hidden>Clear document</button>
-        </div>
-      </section>
-
-      <!-- Right Pane: Verification Decision & Evidence -->
-      <aside class="panel decision-panel" id="decision-panel" aria-live="polite" aria-atomic="false">
-        <!-- Verify Action Header -->
-        <div class="verify-bar">
-          <button type="button" class="btn btn-primary btn-verify" id="verify-btn" disabled>
-            <span class="btn-spinner" id="verify-spinner" aria-hidden="true" hidden></span>
-            <svg class="btn-icon" id="verify-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M10 2.5L16.5 5v4.8c0 4.2-2.8 7-6.5 8.2C6.3 16.8 3.5 14 3.5 9.8V5L10 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-              <path d="M7.2 10.2l2 2 3.8-4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span id="verify-btn-label">Verify document</span>
-          </button>
-          <p class="verify-caption" id="verify-caption">
-            Select a document, then verify under the active mode. Changing any input clears prior decisions.
-          </p>
-        </div>
-
-        <!-- Decision Content Container -->
-        <div id="decision-body" class="decision-body" data-status="idle">
-          <!-- Dynamically populated safely via DOM textContent/createElement -->
-        </div>
-      </aside>
-    </div>
-
-    <!-- Footer Explainer -->
-    <footer class="site-footer" role="contentinfo">
+  <!-- =================================================================
+       SECTION 4: Dark Reference Disclosures & Minimal Colophon
+       ================================================================= -->
+  <footer class="site-footer" id="reference-band" role="contentinfo">
+    <div class="footer-inner">
       <div class="footer-disclosures">
         <details class="explainer-details">
           <summary>How PatramGuard verifies a document</summary>
           <div class="explainer-grid">
             <div>
+              <span class="step-num">01</span>
               <h3>Two independent passes</h3>
               <p>
                 Patram 1.5 reads the requested field and separately transcribes the financial rows. The verifier checks their meaning and applicable arithmetic. Both reads can share a mistake.
               </p>
             </div>
             <div>
+              <span class="step-num">02</span>
               <h3>Fixed mode per request</h3>
               <p>
                 Choose <strong>High-assurance (B4)</strong> or <strong>Balanced (B3_v21 FULL)</strong> before verification. The mode stays fixed for the entire request — failures are never routed automatically to a looser policy, and benchmark outcomes are never used to select answers.
               </p>
             </div>
             <div>
+              <span class="step-num">03</span>
               <h3>Drafts only — never payments</h3>
               <p>
                 On invoices, the target is the printed balance payable after adjustments. On receipts, it is the sale total excluding cash tendered and change. PatramGuard never initiates a payment.
@@ -264,7 +392,7 @@
         </details>
 
         <details class="explainer-details">
-          <summary>Exploratory benchmark reference (620 Patram requests · reviewed comparison)</summary>
+          <summary>Exploratory benchmark reference · 620 Patram requests</summary>
           <p class="bench-intro">
             Informational reference only — never used in runtime decisions. Matched Patram 1.5-7B comparison across the same 620 requests (300 public benchmark views with paired clean/blurred invoices plus receipts, and 320 team-created stress and role-swap requests; review counts include technical failures).
           </p>
@@ -306,8 +434,8 @@
                   <td class="num">40.16%</td>
                   <td class="num">19.33%</td>
                 </tr>
-                <tr class="bench-highlight">
-                  <td><strong>High-assurance · B4 (default)</strong></td>
+                <tr class="bench-highlight bench-b4">
+                  <td><strong>High-assurance · B4</strong> <span class="table-tag tag-default">Default</span></td>
                   <td class="num"><strong>240</strong></td>
                   <td class="num"><strong>0</strong></td>
                   <td class="num"><strong>240</strong></td>
@@ -317,8 +445,8 @@
                   <td class="num"><strong>38.71%</strong></td>
                   <td class="num"><strong>16.33%</strong></td>
                 </tr>
-                <tr class="bench-highlight">
-                  <td><strong>Balanced · B3_v21 FULL</strong></td>
+                <tr class="bench-highlight bench-v21">
+                  <td><strong>Balanced · B3_v21 FULL</strong> <span class="table-tag tag-accent">Balanced</span></td>
                   <td class="num"><strong>303</strong></td>
                   <td class="num"><strong>1</strong></td>
                   <td class="num"><strong>304</strong></td>
@@ -328,8 +456,8 @@
                   <td class="num"><strong>49.03%</strong></td>
                   <td class="num"><strong>32.00%</strong></td>
                 </tr>
-                <tr>
-                  <td>Experimental · V25_FULL (negative ablation)</td>
+                <tr class="bench-ablation">
+                  <td>Experimental · V25_FULL <span class="table-tag tag-muted">Neg. ablation</span></td>
                   <td class="num">228</td>
                   <td class="num">0</td>
                   <td class="num">228</td>
@@ -347,12 +475,13 @@
           </p>
         </details>
       </div>
-      <div class="footer-meta">
+
+      <div class="colophon">
         <span id="footer-release">PatramGuard · BharatGen Patram Innovision 2026 · Track 3 Zero Silent Errors</span>
         <span id="footer-integrity"></span>
       </div>
-    </footer>
-  </main>
+    </div>
+  </footer>
 
   <script src="/static/app.js" defer></script>
 </body>

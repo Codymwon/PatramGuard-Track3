@@ -46,6 +46,7 @@ from submission.application.config import (
 )
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+FONTS_DIR = Path(__file__).resolve().parents[2] / "patramguard" / "assets" / "fonts"
 
 
 class _SecurityHeadersMiddleware(BaseHTTPMiddleware):
@@ -482,6 +483,8 @@ def create_app(
         Route("/api/verify", api_verify, methods=["POST"]),
         Mount("/static", app=StaticFiles(directory=str(STATIC_DIR)), name="static"),
     ]
+    if FONTS_DIR.is_dir():
+        routes.append(Mount("/fonts", app=StaticFiles(directory=str(FONTS_DIR)), name="fonts"))
 
     app = Starlette(
         debug=False,

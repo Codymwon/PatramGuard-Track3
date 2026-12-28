@@ -440,7 +440,8 @@
       }),
     ]);
 
-    body.append(topRow, headlineBlock, actionCard);
+    const verdictCard = el("div", { className: "verdict-card" }, [topRow, headlineBlock]);
+    body.append(verdictCard, actionCard);
   }
 
   function triggerDraftDownload(payload) {
@@ -675,7 +676,8 @@
       provDl,
     ]);
 
-    body.append(topRow, headlineBlock, evSection, checksSection, actionCard, exportRow, provDetails);
+    const verdictCard = el("div", { className: "verdict-card" }, [topRow, headlineBlock]);
+    body.append(verdictCard, evSection, checksSection, actionCard, exportRow, provDetails);
   }
 
   async function handleFileUpload(file) {
@@ -833,13 +835,25 @@
     container.replaceChildren();
     if (!state.config) return;
     for (const ex of state.config.fictional_examples) {
-      const btn = el("button", {
-        type: "button",
-        className: "example-pill",
-        "data-example-id": ex.id,
-        "aria-pressed": String(ex.id === state.selectedExampleId),
-        text: ex.label,
-      });
+      const parts = String(ex.label || "").split(" · ");
+      const idTag = parts.length > 1 ? parts[0] : ex.id;
+      const titleText = parts.length > 1 ? parts.slice(1).join(" · ") : ex.label;
+      const btn = el(
+        "button",
+        {
+          type: "button",
+          className: "example-pill",
+          "data-example-id": ex.id,
+          "aria-pressed": String(ex.id === state.selectedExampleId),
+        },
+        [
+          el("span", { className: "ex-top" }, [
+            el("span", { className: "ex-id", text: idTag }),
+            el("span", { className: "ex-arrow", "aria-hidden": "true", text: "→" }),
+          ]),
+          el("span", { className: "ex-title", text: titleText }),
+        ]
+      );
       btn.addEventListener("click", () => {
         if (state.selectedExampleId === ex.id) return;
         state.selectedExampleId = ex.id;
@@ -902,6 +916,26 @@
       renderPreview();
     });
 
+    // Hero Upload button jumps into Live mode at the workbench
+    const heroUpload = $("hero-upload-btn");
+    if (heroUpload) {
+      heroUpload.addEventListener("click", () => {
+        state.operationMode = "live";
+        showIntakeError("");
+        clearDecision();
+        renderControls();
+        renderPreview();
+        const wb = $("workbench");
+        if (wb && wb.scrollIntoView) {
+          wb.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        setTimeout(() => {
+          const dz = $("dropzone");
+          if (dz && dz.focus) dz.focus({ preventScroll: true });
+        }, 250);
+      });
+    }
+
     // File upload click / keyboard / drag-and-drop
     const dropzone = $("dropzone");
     const fileInput = $("file-input");
@@ -954,7 +988,247 @@
     $("reset-btn").addEventListener("click", resetWorkspace);
   }
 
+  // -------------------------------------------------------------------------
+  // Bayer 4x4 Ordered-Dithering Canvases & 5x7 Pixel-Block Display Numerals
+  // -------------------------------------------------------------------------
+  const BAYER4 = [
+    [0, 8, 2, 10],
+    [12, 4, 14, 6],
+    [3, 11, 1, 9],
+    [15, 7, 13, 5],
+  ];
+
+  // Warm cosmic ramp (#060505 -> #201A19 -> #443833 -> #7A6960 -> #C4B3A7 -> #F3EBE2)
+  const WARM_RAMP = [
+    [6, 5, 5],
+    [32, 26, 25],
+    [68, 56, 51],
+    [122, 105, 96],
+    [196, 179, 167],
+    [243, 235, 226],
+  ];
+
+  function hash2(x, y) {
+    const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+    return n - Math.floor(n);
+  }
+
+  function renderHeroCosmos(canvas, t) {
+    const ctx = canvas.getContext && canvas.getContext("2d");
+    if (!ctx) return;
+    const scale = 3;
+    const cw = Math.max(120, Math.floor(canvas.clientWidth / scale));
+    const ch = Math.max(80, Math.floor(canvas.clientHeight / scale));
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+    const img = ctx.createImageData(cw, ch);
+    const data = img.data;
+    const cx1 = cw * 0.14;
+    const cy1 = ch * 0.24;
+    const cx2 = cw * 0.87;
+    const cy2 = ch * 0.22;
+
+    for (let y = 0; y < ch; y++) {
+      const ny = y / ch;
+      for (let x = 0; x < cw; x++) {
+        const nx = x / cw;
+        const b = BAYER4[y & 3][x & 3] / 16.0;
+
+        // Soft warm nebula band sweeping behind headline
+        const wave = Math.sin(nx * 5.2 + t * 0.18) * 0.08 + Math.cos(nx * 11.0 - t * 0.12) * 0.04;
+        const band = Math.max(0, 1.0 - Math.abs(ny - (0.34 + wave)) * 3.1) * 0.42;
+
+        // Two subtle warm corner galaxies
+        const d1 = Math.hypot((x - cx1) / (cw * 0.22), (y - cy1) / (ch * 0.48));
+        const g1 = Math.max(0, 1 - d1);
+        const swirl1 = 0.5 + 0.5 * Math.sin(Math.atan2(y - cy1, x - cx1) * 2.0 + d1 * 9.0 - t * 0.22);
+        const neb1 = g1 * g1 * (0.45 + 0.55 * swirl1) * 0.62;
+
+        const d2 = Math.hypot((x - cx2) / (cw * 0.19), (y - cy2) / (ch * 0.42));
+        const g2 = Math.max(0, 1 - d2);
+        const swirl2 = 0.5 + 0.5 * Math.sin(Math.atan2(y - cy2, x - cx2) * 2.0 + d2 * 8.0 + t * 0.18);
+        const neb2 = g2 * g2 * (0.4 + 0.6 * swirl2) * 0.58;
+
+        // Crisp dithered starfield speckles
+        const st = hash2(x, y);
+        const star = st > 0.9965 ? 0.92 : st > 0.992 ? 0.48 : 0;
+
+        const lum = Math.min(1.0, band * 0.58 + neb1 + neb2 + star);
+        const idx = Math.min(WARM_RAMP.length - 1, Math.floor(lum * (WARM_RAMP.length - 1) + b * 0.92));
+        const c = WARM_RAMP[idx];
+        const p = (y * cw + x) * 4;
+        data[p] = c[0];
+        data[p + 1] = c[1];
+        data[p + 2] = c[2];
+        data[p + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function renderFrameGlow(canvas) {
+    const ctx = canvas.getContext && canvas.getContext("2d");
+    if (!ctx) return;
+    const scale = 4;
+    const cw = Math.max(100, Math.floor(canvas.clientWidth / scale));
+    const ch = Math.max(24, Math.floor(canvas.clientHeight / scale));
+    canvas.width = cw;
+    canvas.height = ch;
+    const img = ctx.createImageData(cw, ch);
+    const data = img.data;
+    for (let y = 0; y < ch; y++) {
+      const ny = y / ch;
+      for (let x = 0; x < cw; x++) {
+        const nx = (x - cw * 0.5) / (cw * 0.48);
+        const arch = Math.max(0, 1 - nx * nx);
+        const lum = Math.max(0, arch * (1 - Math.abs(ny - 0.52) * 1.9)) * 0.54;
+        const b = BAYER4[y & 3][x & 3] / 16.0;
+        const on = lum > b * 0.85;
+        const p = (y * cw + x) * 4;
+        data[p] = on ? 168 : 5;
+        data[p + 1] = on ? 148 : 4;
+        data[p + 2] = on ? 136 : 6;
+        data[p + 3] = on ? Math.floor(lum * 255) : 0;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function renderHorizon(canvas, t) {
+    const ctx = canvas.getContext && canvas.getContext("2d");
+    if (!ctx) return;
+    const scale = 3;
+    const cw = Math.max(120, Math.floor(canvas.clientWidth / scale));
+    const ch = Math.max(80, Math.floor(canvas.clientHeight / scale));
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+    const img = ctx.createImageData(cw, ch);
+    const data = img.data;
+
+    for (let y = 0; y < ch; y++) {
+      const ny = y / ch;
+      for (let x = 0; x < cw; x++) {
+        const nx = x / cw;
+        const b = BAYER4[y & 3][x & 3] / 16.0;
+        // Curved planetary dark dome rising from bottom (Screenshot 1)
+        const dx = nx - 0.5;
+        const domeY = 0.56 + dx * dx * 1.95;
+
+        let lum = 0;
+        if (ny < domeY) {
+          // Luminous aurora waves streaming above the arc
+          const dist = domeY - ny;
+          const stream =
+            0.55 +
+            0.25 * Math.sin(nx * 26.0 + t * 0.25) +
+            0.20 * Math.cos(nx * 61.0 - t * 0.14);
+          const halo = Math.exp(-dist * (3.6 + 2.2 * (1 - stream)));
+          const st = hash2(x + 7, y + 3) > 0.996 ? 0.85 : 0;
+          lum = Math.min(1, halo * (0.78 + 0.22 * stream) + st);
+        } else {
+          // Deep star-dusted dark interior below horizon arc
+          const inside = ny - domeY;
+          const rim = Math.exp(-inside * 18.0) * 0.32;
+          const st = hash2(x * 1.3, y * 1.7) > 0.993 ? 0.65 : 0;
+          lum = Math.min(1, rim + st);
+        }
+
+        const idx = Math.min(WARM_RAMP.length - 1, Math.floor(lum * (WARM_RAMP.length - 1) + b * 0.88));
+        const c = WARM_RAMP[idx];
+        const p = (y * cw + x) * 4;
+        data[p] = c[0];
+        data[p + 1] = c[1];
+        data[p + 2] = c[2];
+        data[p + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function renderPixelStatHero() {
+    const host = $("pixel-stat-hero");
+    if (!host) return;
+    const glyphs = {
+      "0": ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
+      "/": ["00001", "00010", "00100", "00100", "01000", "10000", "00000"],
+      "2": ["01110", "10001", "00001", "00110", "01000", "10000", "11111"],
+      "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+    };
+    const text = "0/240";
+    const cell = 10;
+    const gap = 2;
+    const charStep = 6 * (cell + gap);
+    const totalW = text.length * charStep - (cell + gap);
+    const totalH = 7 * (cell + gap) - gap;
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", `0 0 ${totalW} ${totalH}`);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "0/240");
+
+    for (let ci = 0; ci < text.length; ci++) {
+      const rows = glyphs[text[ci]];
+      if (!rows) continue;
+      for (let ry = 0; ry < rows.length; ry++) {
+        for (let rx = 0; rx < rows[ry].length; rx++) {
+          if (rows[ry][rx] !== "1") continue;
+          const rect = document.createElementNS(ns, "rect");
+          rect.setAttribute("x", String(ci * charStep + rx * (cell + gap)));
+          rect.setAttribute("y", String(ry * (cell + gap)));
+          rect.setAttribute("width", String(cell));
+          rect.setAttribute("height", String(cell));
+          rect.setAttribute("fill", "#F3EBE2");
+          svg.appendChild(rect);
+        }
+      }
+    }
+    host.replaceChildren(svg);
+  }
+
+  function initDitherCanvases() {
+    renderPixelStatHero();
+    const heroCanvas = $("hero-cosmos-canvas");
+    const glowCanvas = $("frame-glow-canvas");
+    const horizonCanvas = $("horizon-dither-canvas");
+    if (!heroCanvas && !horizonCanvas && !glowCanvas) return;
+
+    const reduceMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const drawStatic = () => {
+      if (heroCanvas) renderHeroCosmos(heroCanvas, 0);
+      if (glowCanvas) renderFrameGlow(glowCanvas);
+      if (horizonCanvas) renderHorizon(horizonCanvas, 0);
+    };
+    drawStatic();
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(drawStatic, 160);
+    });
+
+    if (reduceMotion) return;
+
+    let lastFrame = 0;
+    const step = (ts) => {
+      if (ts - lastFrame > 90) {
+        lastFrame = ts;
+        const t = ts * 0.001;
+        if (heroCanvas) renderHeroCosmos(heroCanvas, t);
+        if (horizonCanvas) renderHorizon(horizonCanvas, t);
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
   async function init() {
+    initDitherCanvases();
     bindEvents();
     try {
       const res = await fetch("/api/config");
